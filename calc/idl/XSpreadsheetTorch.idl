@@ -1,0 +1,18 @@
+module org { module nixwindows { module spreadsheettorch {
+
+    /** The worksheet functions of the add-in; see core/ for what they compute.
+        Ranges arrive as rows of cells. */
+    interface XSpreadsheetTorch : com::sun::star::uno::XInterface
+    {
+        string device();
+        double cossim([in] sequence< sequence< double > > a,
+                      [in] sequence< sequence< double > > b);
+        double forecast([in] double x,
+                        [in] sequence< sequence< double > > knownYs,
+                        [in] sequence< sequence< double > > knownXs);
+        double rsq([in] sequence< sequence< double > > knownYs,
+                   [in] sequence< sequence< double > > knownXs);
+    };
+
+}; }; };
+

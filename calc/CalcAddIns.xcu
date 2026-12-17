@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Worksheet names and help for the functions of spreadsheet_torch_calc.py: one
+     node per method of XSpreadsheetTorch, one per parameter, in order. -->
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry"
+                    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                    oor:name="CalcAddIns" oor:package="org.openoffice.Office">
+  <node oor:name="AddInInfo">
+    <node oor:name="org.nixwindows.spreadsheettorch.SpreadsheetTorch" oor:op="replace">
+      <node oor:name="AddInFunctions">
+
+        <node oor:name="device" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">TORCH_DEVICE</value></prop>
+          <prop oor:name="Description"><value xml:lang="en">Where PyTorch computes: cuda (and the GPU's name) or cpu.</value></prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters"/>
+        </node>
+
+        <node oor:name="cossim" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">TORCH_COSSIM</value></prop>
+          <prop oor:name="Description"><value xml:lang="en">Cosine similarity of two ranges taken as vectors.</value></prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="a" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">a</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">The first vector.</value></prop>
+            </node>
+            <node oor:name="b" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">b</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">The second vector, of the same size.</value></prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="forecast" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">TORCH_FORECAST</value></prop>
+          <prop oor:name="Description"><value xml:lang="en">Linear-regression prediction at x, fitted by least squares, like FORECAST.</value></prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="x" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">x</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">Where to predict.</value></prop>
+            </node>
+            <node oor:name="knownYs" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">known_ys</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">The observed values.</value></prop>
+            </node>
+            <node oor:name="knownXs" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">known_xs</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">Where they were observed.</value></prop>
+            </node>
+          </node>
+        </node>
+
+        <node oor:name="rsq" oor:op="replace">
+          <prop oor:name="DisplayName"><value xml:lang="en">TORCH_RSQ</value></prop>
+          <prop oor:name="Description"><value xml:lang="en">Coefficient of determination of that fit, like RSQ.</value></prop>
+          <prop oor:name="Category"><value>Add-In</value></prop>
+          <node oor:name="Parameters">
+            <node oor:name="knownYs" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">known_ys</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">The observed values.</value></prop>
+            </node>
+            <node oor:name="knownXs" oor:op="replace">
+              <prop oor:name="DisplayName"><value xml:lang="en">known_xs</value></prop>
+              <prop oor:name="Description"><value xml:lang="en">Where they were observed.</value></prop>
+            </node>
+          </node>
+        </node>
+
+      </node>
+    </node>
+  </node>
+</oor:component-data>
