@@ -1,0 +1,20 @@
+{
+  "comment": "Shared by the Calc and Excel tests: `data` is written to the sheet from A1 (one list per column), then each case's formula, rendered by the front-end's own syntax from `function` and `args`, must give `expected` (to `rel_tol`); `builtin`, where given, is the spreadsheet's own function computing the same thing, to compare against as well. `expected: null` means the result is only reported.",
+  "rel_tol": 1e-9,
+  "data": {
+    "A": [1, 2, 3, 4, 5],
+    "B": [2.1, 3.9, 6.2, 7.8, 10.1],
+    "C": [1, 0, 1, 0, 1],
+    "D": [1, 1, 1, 1, 0],
+    "E": [0.2, -0.4, 0.9, 0.1, 0.3]
+  },
+  "cases": [
+    {"function": "TORCH_DEVICE", "args": [], "expected": null},
+    {"function": "TORCH_COSSIM", "args": ["C1:C5", "D1:D5"], "expected": 0.577350269190},
+    {"function": "TORCH_COSSIM", "args": ["A1:A5", "A1:A5"], "expected": 1.0},
+    {"function": "TORCH_COSSIM", "args": ["C1:C5", "E1:E5"], "expected": 0.767195274092},
+    {"function": "TORCH_FORECAST", "args": ["6", "B1:B5", "A1:A5"], "expected": 11.99, "builtin": "FORECAST"},
+    {"function": "TORCH_FORECAST", "args": ["2.5", "B1:B5", "A1:A5"], "expected": 5.025, "builtin": "FORECAST"},
+    {"function": "TORCH_RSQ", "args": ["B1:B5", "A1:A5"], "expected": 0.997305328901, "builtin": "RSQ"}
+  ]
+}
