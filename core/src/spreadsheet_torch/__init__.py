@@ -15,7 +15,7 @@ from typing import Iterable
 
 import torch
 
-__all__ = ["device", "DEVICE", "COSSIM", "FORECAST", "RSQ", "flatten"]
+__all__ = ["device", "set_device", "DEVICE", "COSSIM", "FORECAST", "RSQ", "flatten"]
 
 _device: torch.device | None = None
 
@@ -37,6 +37,12 @@ def device() -> torch.device:
         else:
             _device = torch.device("cpu")
     return _device
+
+
+def set_device(name: str | None) -> None:
+    """Compute on `name` (`cpu`, `cuda`) from now on; `None` chooses again, as at first."""
+    global _device
+    _device = None if name is None else torch.device(name)
 
 
 def flatten(values) -> list[float]:

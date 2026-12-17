@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  setuptools,
+  flit-core,
   torch,
   pytestCheckHook,
 }:
@@ -21,7 +21,7 @@ buildPythonPackage {
   };
   sourceRoot = "source/core";
 
-  build-system = [ setuptools ];
+  build-system = [ flit-core ];
   dependencies = [ torch ];
 
   nativeCheckInputs = [ pytestCheckHook ];
