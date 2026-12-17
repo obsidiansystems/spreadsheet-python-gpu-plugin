@@ -1,0 +1,51 @@
+{
+  "nodes": {
+    "repkgs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797489301,
+        "narHash": "sha256-1wQ8FAuXhL03tb5f8IrNS4eI4BYrFmcYlvaj2kBasUU=",
+        "owner": "obsidiansystems",
+        "repo": "repkgs",
+        "rev": "a4a43d52e14ae3110cee800dfa94f7e920174e06",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obsidiansystems",
+        "ref": "windows-slop-fixes",
+        "repo": "repkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "repkgs": [
+          "wfvm",
+          "repkgs"
+        ],
+        "wfvm": "wfvm"
+      }
+    },
+    "wfvm": {
+      "inputs": {
+        "repkgs": "repkgs"
+      },
+      "locked": {
+        "lastModified": 1797492643,
+        "narHash": "sha256-TF+2ha95GAZ1j7TP8jFsCx8xCkG2mDxtnzvYGVzH538=",
+        "owner": "obsidiansystems",
+        "repo": "wfvm",
+        "rev": "26d20c2db64ce59fe045942e34ae649cfe3a867d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obsidiansystems",
+        "ref": "repkgs",
+        "repo": "wfvm",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
