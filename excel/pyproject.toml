@@ -1,0 +1,13 @@
+[build-system]
+requires = ["flit_core>=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "spreadsheet-torch-xl"
+version = "0.1.0"
+description = "The spreadsheet_torch functions as xlwings UDFs, for Excel"
+requires-python = ">=3.10"
+dependencies = ["spreadsheet-torch", "xlwings"]
+
+[tool.flit.module]
+name = "spreadsheet_torch_xl"
