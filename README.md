@@ -12,12 +12,49 @@ for anything to use, and machines are configured elsewhere (with
 ## Layout
 
 - `core/`: the functions themselves, plain Python and PyTorch, independent of any spreadsheet.
-- `excel/`: the Excel front-end (xlwings, or an XLL), on Windows.
+- `excel/`: the Excel front-end (xlwings UDFs), on Windows.
 - `calc/`: the LibreOffice Calc front-end, an extension (`.oxt`) in Python over UNO, on Windows
   and Linux.
-- `tests/`: the same formulas in both spreadsheets, compared.
+- `tests/`: the same formulas in both spreadsheets, compared: `formulas.json`, a table of
+  formulas and the results expected, which the core's tests and both front-ends' tests read.
+
+## The functions
+
+| Formula | Computes | Like |
+| --- | --- | --- |
+| `TORCH_DEVICE()` | where PyTorch computes: `cpu`, or `cuda: ` and the GPU's name | |
+| `TORCH_COSSIM(a, b)` | cosine similarity of two ranges as vectors | |
+| `TORCH_FORECAST(x, known_ys, known_xs)` | least-squares linear prediction at `x` | `FORECAST` |
+| `TORCH_RSQ(known_ys, known_xs)` | coefficient of determination of that fit | `RSQ` |
+
+Why these: cosine similarity is the everyday operation on embeddings, the thing one would
+actually want PyTorch in a spreadsheet for, and the regression (`torch.linalg.lstsq`) has a
+built-in twin in both spreadsheets, so every result can be checked against the spreadsheet's
+own. All are deterministic: float64, results rounded to 12 significant digits so the CPU and
+GPU agree. CUDA is used when available (`SPREADSHEET_TORCH_DEVICE=cpu` forces the CPU), and
+`TORCH_DEVICE()` shows which. Names use `_`, not `.`, because xlwings makes VBA functions.
+
+## Building and testing
+
+On Linux, for now:
+
+- `nix build .#core`: the core, its tests run.
+- `nix build .#oxt`: `result/spreadsheet-torch.oxt`.
+- `nix build .#checks.x86_64-linux.calc`: a headless soffice with the extension installed
+  computes the table's formulas, in a spreadsheet saved as `.ods` and loaded again;
+  `result/results.txt` has the results, `result/formulas.ods` the spreadsheet.
+- `nix develop`: Python with PyTorch and pytest, and LibreOffice.
+
+The extension carries the core (in its `pythonpath/`) but not PyTorch, which must be importable
+by the Python LibreOffice runs (for nixpkgs' LibreOffice, put it on `PYTHONPATH`).
+
+PyTorch and LibreOffice come from nixpkgs for now, through the flake's `dev` input, as do the
+Linux tests; the repkgs packages (PyTorch on repkgs branch `pytorch`, LibreOffice being built)
+replace them, and then Windows builds follow. nixpkgs' LibreOffice is built without its SDK, so
+there is no `unoidl-write` to compile `calc/idl/` to a binary `.rdb`: the extension ships the
+`.idl` as its type library, which LibreOffice reads just as well. With an SDK, compile it.
 
 ## Status
 
-Scaffolding only. Prerequisites being built in repkgs: LibreOffice from source (Windows and
-Linux); PyTorch next.
+Core and Calc extension working on Linux (CPU). Excel front-end written, untested until Excel
+is activated on the Windows machine; see `excel/README.md`.

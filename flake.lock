@@ -37,6 +37,10 @@
     },
     "root": {
       "inputs": {
+        "dev": [
+          "repkgs",
+          "nixpkgs"
+        ],
         "repkgs": "repkgs"
       }
     }
