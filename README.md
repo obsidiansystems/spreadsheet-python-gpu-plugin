@@ -36,6 +36,14 @@ GPU agree. CUDA is used when available (`SPREADSHEET_TORCH_DEVICE=cpu` forces th
 
 ## Building and testing
 
+On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `pytorch`, pinned):
+
+- `nix build .#packages.x86_64-windows.env`: `bin\python.exe` with the core, PyTorch with
+  CUDA, and NumPy; `python tests\check_core.py` with it checks the core against the table on
+  the CPU and on CUDA, and that the two agree exactly.
+- `nix build .#packages.x86_64-windows.core`: the core alone, built by repkgs' Python builder
+  from `core/repkgs/package.nix`.
+
 On Linux, for now:
 
 - `nix build .#core`: the core, its tests run.
@@ -48,13 +56,14 @@ On Linux, for now:
 The extension carries the core (in its `pythonpath/`) but not PyTorch, which must be importable
 by the Python LibreOffice runs (for nixpkgs' LibreOffice, put it on `PYTHONPATH`).
 
-PyTorch and LibreOffice come from nixpkgs for now, through the flake's `dev` input, as do the
-Linux tests; the repkgs packages (PyTorch on repkgs branch `pytorch`, LibreOffice being built)
-replace them, and then Windows builds follow. nixpkgs' LibreOffice is built without its SDK, so
+On Linux, PyTorch and LibreOffice come from nixpkgs for now, through the flake's `dev` input;
+repkgs' packages replace them once it has them for Linux. Calc on Windows waits for repkgs'
+LibreOffice. nixpkgs' LibreOffice is built without its SDK, so
 there is no `unoidl-write` to compile `calc/idl/` to a binary `.rdb`: the extension ships the
 `.idl` as its type library, which LibreOffice reads just as well. With an SDK, compile it.
 
 ## Status
 
-Core and Calc extension working on Linux (CPU). Excel front-end written, untested until Excel
+Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's) and on Linux
+(CPU); Calc extension working on Linux. Excel front-end written, untested until Excel
 is activated on the Windows machine; see `excel/README.md`.

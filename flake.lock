@@ -21,16 +21,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1797489301,
-        "narHash": "sha256-1wQ8FAuXhL03tb5f8IrNS4eI4BYrFmcYlvaj2kBasUU=",
+        "lastModified": 1797543770,
+        "narHash": "sha256-jTwtFDN/QQ03Iqo1qzroTWnUrNMEM1t0u4c66M7DPYY=",
         "owner": "obsidiansystems",
         "repo": "repkgs",
-        "rev": "a4a43d52e14ae3110cee800dfa94f7e920174e06",
+        "rev": "53b05fb6a632110b5e7eaf65d40a0b3f876d1450",
         "type": "github"
       },
       "original": {
         "owner": "obsidiansystems",
-        "ref": "windows-slop-fixes",
+        "ref": "pytorch",
         "repo": "repkgs",
         "type": "github"
       }

@@ -2,17 +2,27 @@
   description = "Spreadsheet functions backed by Python and the GPU, in Excel and LibreOffice Calc";
 
   inputs = {
-    repkgs.url = "github:obsidiansystems/repkgs/windows-slop-fixes";
+    # Branch `pytorch` (pinned by the lock), for PyTorch, until it is merged into
+    # `windows-slop-fixes`.
+    repkgs.url = "github:obsidiansystems/repkgs/pytorch";
 
-    # nixpkgs, for development and testing on Linux only, until repkgs has the pieces: PyTorch
-    # (repkgs branch `pytorch`) and LibreOffice (being built). It is repkgs' own nixpkgs, so the
-    # lock has a single one. Once repkgs has them, the outputs below take them from repkgs.
+    # nixpkgs, for development and testing on Linux only, until repkgs has PyTorch and
+    # LibreOffice for Linux. It is repkgs' own nixpkgs, so the lock has a single one.
     dev.follows = "repkgs/nixpkgs";
   };
 
   outputs =
-    { dev, ... }:
+    { repkgs, dev, ... }:
     let
+      # Windows: everything from repkgs, built on Windows (Nix there calls itself
+      # x86_64-windows), for the MSVC ABI, which PyTorch's wheel is.
+      windows = import repkgs {
+        system = "x86_64-windows";
+        platform = "x86_64-windows-msvc";
+        packages.python-spreadsheet-torch = ./core/repkgs;
+      };
+
+      # Linux: nixpkgs, for now.
       system = "x86_64-linux";
       pkgs = dev.legacyPackages.${system};
       python = pkgs.python3;
@@ -22,6 +32,19 @@
       oxt = pkgs.callPackage ./calc { inherit core; };
     in
     {
+      packages.x86_64-windows = {
+        core = windows.python-spreadsheet-torch;
+        # bin/python: the core, PyTorch with CUDA, NumPy (for PyTorch, which warns without it).
+        env = windows.cpython.withPackages {
+          name = "spreadsheet-torch-env";
+          packages = [
+            windows.python-spreadsheet-torch
+            windows.python-numpy
+          ];
+          platforms.os = [ "windows" ];
+        };
+      };
+
       packages.${system} = {
         inherit core oxt;
         default = oxt;
