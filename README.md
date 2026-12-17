@@ -68,5 +68,6 @@ there is no `unoidl-write` to compile `calc/idl/` to a binary `.rdb`: the extens
 ## Status
 
 Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's) and on Linux
-(CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end written, untested until Excel
-is activated on the Windows machine (its test is ready); see `excel/README.md`.
+(CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end
+written, untested until Excel is activated on the Windows machine (its test is ready); see
+`excel/README.md`.
