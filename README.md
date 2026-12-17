@@ -1,7 +1,8 @@
 # spreadsheet-python-gpu-demo
 
 Spreadsheet functions backed by Python and the GPU, the same formula giving the same answer in
-Excel on Windows and in LibreOffice Calc on Windows and Linux, built with Nix, with packages from [repkgs](https://github.com/obsidiansystems/repkgs/tree/windows-slop-fixes).
+Excel on Windows and in LibreOffice Calc on Windows and Linux, built with Nix, with packages
+from [repkgs](https://github.com/obsidiansystems/repkgs/tree/windows-slop-fixes).
 
 ## Layout
 
