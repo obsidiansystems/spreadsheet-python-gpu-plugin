@@ -11,7 +11,8 @@ like calc/test_calc.py: writes the table's data and formulas, saves, recalculate
 every result, and Excel's own FORECAST and RSQ beside them.
 
 Exit status: 0 all as expected, 1 a formula gave the wrong result, 2 Excel could not be used
-(not installed, not activated, VBA access not trusted, or no answer within the time limit).
+(not installed, not activated, VBA access not trusted, or no answer within the time limit;
+unactivated, Excel starts but opens no workbook).
 """
 
 import os
@@ -27,7 +28,11 @@ from formulas import TABLE, check  # noqa: E402
 TIMEOUT = int(os.environ.get("EXCEL_TEST_TIMEOUT", "300"))
 
 
-def excel_unusable(why):
+class ExcelUnusable(Exception):
+    pass
+
+
+def report_unusable(why):
     print(
         f"EXCEL NOT USABLE: {why}\n"
         "This test needs desktop Excel, installed and activated, with Trust Center > Macro "
@@ -36,6 +41,16 @@ def excel_unusable(why):
         file=sys.stderr,
     )
     sys.stderr.flush()
+
+
+def excel_unusable(why):
+    # Raised, so that the `finally` below quits the Excel it started.
+    raise ExcelUnusable(why)
+
+
+def timed_out():
+    # From the timer's thread, with the main one stuck in a COM call: no unwinding.
+    report_unusable(f"no answer from Excel in {TIMEOUT}s")
     os._exit(2)
 
 
@@ -47,7 +62,7 @@ def formula(function, args):
 def main(outdir):
     outdir = Path(outdir).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
-    timer = threading.Timer(TIMEOUT, excel_unusable, [f"no answer from Excel in {TIMEOUT}s"])
+    timer = threading.Timer(TIMEOUT, timed_out)
     timer.daemon = True
     timer.start()
 
@@ -73,7 +88,11 @@ def main(outdir):
     app = xw.App(visible=False, add_book=False)
     failures = []
     try:
-        book = app.books.open(str(project / "demo.xlsm"))
+        try:
+            book = app.books.open(str(project / "demo.xlsm"))
+        except Exception as e:
+            # What unactivated Excel answers: "cannot access the file", for any file.
+            excel_unusable(f"Excel would not open {project / 'demo.xlsm'}: {e}")
         names = [s.name for s in book.sheets]
         conf = book.sheets["xlwings.conf"] if "xlwings.conf" in names else book.sheets.add("xlwings.conf")
         conf.range("A1").value = [
@@ -119,4 +138,8 @@ def main(outdir):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    try:
+        main(*sys.argv[1:])
+    except ExcelUnusable as e:
+        report_unusable(e)
+        sys.exit(2)
