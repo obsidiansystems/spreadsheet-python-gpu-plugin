@@ -19,7 +19,10 @@
       windows = import repkgs {
         system = "x86_64-windows";
         platform = "x86_64-windows-msvc";
-        packages.python-spreadsheet-torch = ./core/repkgs;
+        packages = {
+          python-spreadsheet-torch = ./core/repkgs;
+          python-spreadsheet-torch-xl = ./excel/repkgs;
+        };
       };
 
       # Linux: nixpkgs, for now.
@@ -34,12 +37,15 @@
     {
       packages.x86_64-windows = {
         core = windows.python-spreadsheet-torch;
-        # bin/python: the core, PyTorch with CUDA, NumPy (for PyTorch, which warns without it).
+        # bin/python: the core, PyTorch with CUDA, NumPy (for PyTorch, which warns without it),
+        # the Excel UDFs with xlwings, and pytest for the core's tests.
         env = windows.cpython.withPackages {
           name = "spreadsheet-torch-env";
           packages = [
             windows.python-spreadsheet-torch
             windows.python-numpy
+            windows.python-spreadsheet-torch-xl
+            windows.python-pytest
           ];
           platforms.os = [ "windows" ];
         };

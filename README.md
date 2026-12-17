@@ -39,8 +39,11 @@ GPU agree. CUDA is used when available (`SPREADSHEET_TORCH_DEVICE=cpu` forces th
 On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `pytorch`, pinned):
 
 - `nix build .#packages.x86_64-windows.env`: `bin\python.exe` with the core, PyTorch with
-  CUDA, and NumPy; `python tests\check_core.py` with it checks the core against the table on
-  the CPU and on CUDA, and that the two agree exactly.
+  CUDA, NumPy, pytest, and the Excel UDFs with xlwings. With it:
+  - `python -m pytest core\tests`: the core's tests, on CUDA when there is a GPU;
+  - `python tests\check_core.py`: the table on the CPU and on CUDA, the two agreeing exactly;
+  - `python excel\test_excel.py OUTDIR`: the table in Excel (see `excel/README.md`); exits 2
+    with `EXCEL NOT USABLE: ...` while Excel is not activated.
 - `nix build .#packages.x86_64-windows.core`: the core alone, built by repkgs' Python builder
   from `core/repkgs/package.nix`.
 
@@ -65,5 +68,5 @@ there is no `unoidl-write` to compile `calc/idl/` to a binary `.rdb`: the extens
 ## Status
 
 Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's) and on Linux
-(CPU); Calc extension working on Linux. Excel front-end written, untested until Excel
-is activated on the Windows machine; see `excel/README.md`.
+(CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end written, untested until Excel
+is activated on the Windows machine (its test is ready); see `excel/README.md`.

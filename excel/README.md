@@ -2,12 +2,13 @@
 
 `spreadsheet_torch_xl.py` makes the core's functions xlwings UDFs, under the same names as in
 Calc (`TORCH_DEVICE`, `TORCH_COSSIM`, `TORCH_FORECAST`, `TORCH_RSQ`). xlwings needs desktop
-Excel on Windows. Not yet tried: Excel is not activated on the Windows machine yet.
+Excel on Windows. Not yet tried: Excel is not activated on the Windows machine yet, and there
+the test stops with `EXCEL NOT USABLE`.
 
 ## Loading it
 
-In a Python environment with PyTorch, xlwings, and the core (`pip install ./core`, or the
-repkgs-built environment once there is one):
+With the flake's `packages.x86_64-windows.env` (PyTorch, xlwings, the core and this module), or
+any Python environment with them:
 
 1. `xlwings addin install` installs the xlwings Excel add-in.
 2. In Excel, *Trust Center → Macro Settings → Trust access to the VBA project object model*
@@ -19,5 +20,7 @@ repkgs-built environment once there is one):
 
 ## Testing it
 
-`python test_excel.py demo\demo.xlsm out` checks the UDFs against `../tests/formulas.json`,
-the same table the Calc check uses, and keeps the workbook in `out/`.
+`python excel\test_excel.py OUT` makes its own workbook in `OUT` (steps 3 and 4 above, done for
+it), and checks the UDFs against `tests/formulas.json`, the same table the Calc check uses.
+Only step 2 is needed first. Exit status 2, with `EXCEL NOT USABLE: ...`, means Excel could not
+be used: not activated (it then starts but opens no workbook), or VBA access not trusted.
