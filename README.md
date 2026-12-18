@@ -36,8 +36,44 @@ Both give Excel the same functions under the same names; use one, not both.
   xlwings add-in and *Trust access to the VBA project object model* turned on, and a
   macro-enabled workbook; each call crosses processes.
 
-LibreOffice Calc has one front-end, `calc/`: its Python runs in soffice's process, through UNO,
-as the XLL's does in Excel.
+## LibreOffice Calc
+
+Calc has one front-end, `calc/`: `spreadsheet-torch.oxt`, a Calc add-in extension. Like the XLL,
+it runs in the spreadsheet's own process: soffice loads its Python component through UNO, in the
+Python LibreOffice embeds, and that calls the core directly. It gives Calc the same four
+functions under the same names, and its test reads the same `tests/formulas.json`.
+
+How it works:
+
+- `calc/src/spreadsheet_torch_calc.py`: the UNO component, a thin wrapper registered as a
+  `com.sun.star.sheet.AddIn` service; each method calls the core.
+- `calc/idl/XSpreadsheetTorch.idl`: the interface those methods implement, from which Calc
+  learns their argument types (a range arrives as rows of cells). LibreOffice's SDK
+  (`unoidl-write`) compiles it, against the office's own types, into `SpreadsheetTorch.rdb`, the
+  type library the extension registers.
+- `calc/CalcAddIns.xcu`: each method's worksheet name (`TORCH_DEVICE` and so on), description
+  and parameters, as the Function Wizard shows them.
+- The core goes in the extension's `pythonpath/`, which LibreOffice puts on the component's
+  `sys.path`. PyTorch does not: it must be importable by the Python LibreOffice embeds (on
+  `PYTHONPATH`, say), built for that Python's version.
+
+Building and installing: `nix build .#oxt` gives `result/spreadsheet-torch.oxt`. Install it with
+`unopkg add result/spreadsheet-torch.oxt`, or in Calc under *Tools → Extension Manager → Add*,
+and restart LibreOffice; the functions are then in the Function Wizard's *Add-In* category. No
+macro security setting is involved.
+
+Testing: `nix build .#checks.x86_64-linux.calc` runs `calc/test_calc.py` in a headless soffice.
+It installs the extension into a fresh user profile with `unopkg`, writes the table's data and
+formulas into a new spreadsheet, saves it as `.ods`, closes it, loads it again, recalculates,
+and checks every result against the table (and against Calc's own function, where the table
+names one). `result/results.txt` has the results, `result/formulas.ods` the spreadsheet.
+
+Status per platform:
+
+- Linux: working, with repkgs' LibreOffice, its SDK, and the repkgs CPython it embeds. PyTorch
+  still comes from nixpkgs, built for the same Python version (3.14), until repkgs has it for
+  Linux.
+- Windows: waits for repkgs' LibreOffice for Windows, in progress.
 
 ## The functions
 
