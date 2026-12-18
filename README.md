@@ -12,7 +12,10 @@ for anything to use, and machines are configured elsewhere (with
 ## Layout
 
 - `core/`: the functions themselves, plain Python and PyTorch, independent of any spreadsheet.
-- `excel/`: the Excel front-end (xlwings UDFs), on Windows.
+- `excel/`: the Excel front-end (xlwings UDFs), on Windows, and the tests of both Excel
+  front-ends.
+- `xll/`: the native Excel front-end, an XLL add-in (C) that runs Python in Excel's own
+  process: no VBA, no xlwings.
 - `calc/`: the LibreOffice Calc front-end, an extension (`.oxt`) in Python over UNO, on Windows
   and Linux.
 - `tests/`: the same formulas in both spreadsheets, compared: `formulas.json`, a table of
@@ -44,6 +47,10 @@ On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `pytorch`, pi
   - `python tests\check_core.py`: the table on the CPU and on CUDA, the two agreeing exactly;
   - `python excel\test_excel.py OUTDIR`: the table in Excel (see `excel/README.md`); exits 2
     with `EXCEL NOT USABLE: ...` while Excel is not activated.
+- `nix build .#packages.x86_64-windows.xll`: `spreadsheet-torch.xll`, the native add-in, with
+  the `.ini` beside it naming the Python and packages it runs. With the `env` (for pywin32):
+  `python excel\test_excel_xll.py result\spreadsheet-torch.xll OUTDIR`, the table in Excel
+  through the XLL; needs nothing of Excel but that it is activated.
 - `nix build .#packages.x86_64-windows.core`: the core alone, built by repkgs' Python builder
   from `core/repkgs/package.nix`.
 
@@ -70,6 +77,8 @@ Calc on Windows waits for repkgs' LibreOffice there.
 
 ## Status
 
+The native Excel add-in (`xll/`) working on Windows in Excel 2024, on the A10G: the table
+through it gives the expected results, in Excel's own process (`excel/test_excel_xll.py`).
 Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's) and on Linux
 (CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end
 written, untested until Excel is activated on the Windows machine (its test is ready); see
