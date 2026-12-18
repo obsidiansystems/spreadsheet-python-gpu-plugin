@@ -1,13 +1,15 @@
 # spreadsheet-python-gpu-plugin
 
-Spreadsheet functions backed by Python and the GPU, the same formula giving the same answer in
-Excel on Windows and in LibreOffice Calc on Windows and Linux, built with Nix, with packages
-from [repkgs](https://github.com/obsidiansystems/repkgs/tree/windows-slop-fixes).
+Spreadsheet functions backed by Python and the GPU, the same formula giving the same answer in Excel on Windows and in LibreOffice Calc on Windows and Linux, built with Nix, with packages from [repkgs].
 
 This repository is the application only: the functions and their spreadsheet front-ends.
-General-purpose software they build on (Python, PyTorch, LibreOffice) is packaged in repkgs,
-for anything to use, and machines are configured elsewhere (with
-[WFVM](https://github.com/obsidiansystems/wfvm/tree/repkgs), say), taking this as an input.
+General-purpose software they build on (Python, PyTorch, LibreOffice) is packaged in repkgs, for anything to use, and machines are configured elsewhere (with [WFVM], say), taking this as an input.
+
+For the whole thing end to end, see [example-wfvm-config]: a real Windows machine with an NVIDIA GPU, configured declaratively, which takes this repository as a flake input, installs the Excel add-in and has Excel load it at every start, so `=TORCH_DEVICE()` works in any workbook.
+
+[repkgs]: https://github.com/obsidiansystems/repkgs/tree/windows-slop-fixes
+[WFVM]: https://github.com/obsidiansystems/wfvm/tree/repkgs
+[example-wfvm-config]: https://github.com/nix-windows/example-wfvm-config
 
 ## Layout
 
