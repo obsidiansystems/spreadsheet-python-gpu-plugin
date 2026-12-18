@@ -107,8 +107,10 @@
             PYTHONPATH = "${program}:${site}/${site.sitePackages}";
             URE_BOOTSTRAP = "vnd.sun.star.pathname:${program}/fundamentalrc";
           };
+          # the core, for `pytest core/tests` from the checkout
           shellHook = ''
             export PATH=${program}:${libreoffice}/lib/libreoffice/sdk/bin:$PATH
+            export PYTHONPATH=$PWD/core/src:$PYTHONPATH
           '';
         };
     };
