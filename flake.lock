@@ -35,13 +35,36 @@
         "type": "github"
       }
     },
+    "repkgs-lo": {
+      "inputs": {
+        "nixpkgs": [
+          "repkgs",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797559432,
+        "narHash": "sha256-f3+1HIqYa3+2Cb8vIBOKnyKpfgaYiZOBaNpquqHDDAQ=",
+        "owner": "obsidiansystems",
+        "repo": "repkgs",
+        "rev": "b4fb6f329ff6880b49e1de3cdbdbb4343bb6f71f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obsidiansystems",
+        "ref": "libreoffice-unbundle",
+        "repo": "repkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "dev": [
           "repkgs",
           "nixpkgs"
         ],
-        "repkgs": "repkgs"
+        "repkgs": "repkgs",
+        "repkgs-lo": "repkgs-lo"
       }
     }
   },

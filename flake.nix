@@ -6,13 +6,23 @@
     # `windows-slop-fixes`.
     repkgs.url = "github:obsidiansystems/repkgs/pytorch";
 
+    # Branch `libreoffice-unbundle`, for LibreOffice on Linux with its SDK (unoidl-write), until
+    # it is merged. Its builds are content-addressed (ca-derivations).
+    repkgs-lo.url = "github:obsidiansystems/repkgs/libreoffice-unbundle";
+    repkgs-lo.inputs.nixpkgs.follows = "repkgs/nixpkgs";
+
     # nixpkgs, for development and testing on Linux only, until repkgs has PyTorch and
     # LibreOffice for Linux. It is repkgs' own nixpkgs, so the lock has a single one.
     dev.follows = "repkgs/nixpkgs";
   };
 
   outputs =
-    { repkgs, dev, ... }:
+    {
+      repkgs,
+      repkgs-lo,
+      dev,
+      ...
+    }:
     let
       # Windows: everything from repkgs, built on Windows (Nix there calls itself
       # x86_64-windows), for the MSVC ABI, which PyTorch's wheel is.
@@ -25,14 +35,17 @@
         };
       };
 
-      # Linux: nixpkgs, for now.
+      # Linux: LibreOffice (and the Python it embeds) from repkgs; PyTorch and the rest from
+      # nixpkgs, for now.
       system = "x86_64-linux";
       pkgs = dev.legacyPackages.${system};
       python = pkgs.python3;
+      linux = import repkgs-lo { inherit system; };
+      inherit (linux) libreoffice;
 
       core = python.pkgs.callPackage ./core { };
 
-      oxt = pkgs.callPackage ./calc { inherit core; };
+      oxt = pkgs.callPackage ./calc { inherit core libreoffice; };
     in
     {
       packages.x86_64-windows = {
@@ -59,9 +72,12 @@
       checks.${system} = {
         inherit core;
         calc = pkgs.callPackage ./calc/check.nix {
-          inherit oxt;
-          # The Python LibreOffice embeds, which PyTorch must be built for.
-          python = pkgs.libreoffice.unwrapped.python.withPackages (ps: [
+          inherit oxt libreoffice;
+          # runs the test, which imports `uno`: the Python LibreOffice embeds
+          python = linux.cpython314;
+          # PyTorch for the add-in in soffice: nixpkgs', for the same Python version (3.14), until
+          # repkgs has it for Linux
+          torch = pkgs.python314.withPackages (ps: [
             ps.torch
             # Else PyTorch warns at import, into the results.
             ps.numpy

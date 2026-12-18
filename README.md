@@ -50,20 +50,22 @@ On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `pytorch`, pi
 On Linux, for now:
 
 - `nix build .#core`: the core, its tests run.
-- `nix build .#oxt`: `result/spreadsheet-torch.oxt`.
+- `nix build .#oxt`: `result/spreadsheet-torch.oxt`, its type library compiled by LibreOffice's
+  SDK (`unoidl-write`).
 - `nix build .#checks.x86_64-linux.calc`: a headless soffice with the extension installed
   computes the table's formulas, in a spreadsheet saved as `.ods` and loaded again;
   `result/results.txt` has the results, `result/formulas.ods` the spreadsheet.
 - `nix develop`: Python with PyTorch and pytest, and LibreOffice.
 
 The extension carries the core (in its `pythonpath/`) but not PyTorch, which must be importable
-by the Python LibreOffice runs (for nixpkgs' LibreOffice, put it on `PYTHONPATH`).
+by the Python LibreOffice runs (put it on `PYTHONPATH`).
 
-On Linux, PyTorch and LibreOffice come from nixpkgs for now, through the flake's `dev` input;
-repkgs' packages replace them once it has them for Linux. Calc on Windows waits for repkgs'
-LibreOffice. nixpkgs' LibreOffice is built without its SDK, so
-there is no `unoidl-write` to compile `calc/idl/` to a binary `.rdb`: the extension ships the
-`.idl` as its type library, which LibreOffice reads just as well. With an SDK, compile it.
+On Linux, LibreOffice (with its SDK) and the Python it embeds come from repkgs, through the
+flake's `repkgs-lo` input (branch `libreoffice-unbundle`, until it is merged); building the
+extension and the checks takes a Nix with `ca-derivations`, as repkgs' builds are
+content-addressed. PyTorch still comes from nixpkgs (the `dev` input), built for the same Python
+version, until repkgs has it for Linux. The development shell keeps nixpkgs' LibreOffice for now.
+Calc on Windows waits for repkgs' LibreOffice there.
 
 ## Status
 
