@@ -85,15 +85,31 @@
         };
       };
 
-      devShells.${system}.default = pkgs.mkShell {
-        packages = [
-          (python.withPackages (ps: [
+      devShells.${system}.default =
+        let
+          program = "${libreoffice}/lib/libreoffice/program";
+          # PyTorch and pytest for the Python LibreOffice embeds: nixpkgs', built for the same
+          # Python version, as in the Calc check
+          site = pkgs.python314.withPackages (ps: [
             ps.torch
+            ps.numpy
             ps.pytest
-          ]))
-          pkgs.libreoffice
-          pkgs.zip
-        ];
-      };
+          ]);
+        in
+        pkgs.mkShell {
+          # repkgs' Python is the shell's python3, so that `uno` (built for it) imports; soffice,
+          # unopkg and the SDK's unoidl-write are in lib/libreoffice, not bin
+          packages = [
+            linux.cpython314
+            pkgs.zip
+          ];
+          env = {
+            PYTHONPATH = "${program}:${site}/${site.sitePackages}";
+            URE_BOOTSTRAP = "vnd.sun.star.pathname:${program}/fundamentalrc";
+          };
+          shellHook = ''
+            export PATH=${program}:${libreoffice}/lib/libreoffice/sdk/bin:$PATH
+          '';
+        };
     };
 }

@@ -55,7 +55,8 @@ On Linux, for now:
 - `nix build .#checks.x86_64-linux.calc`: a headless soffice with the extension installed
   computes the table's formulas, in a spreadsheet saved as `.ods` and loaded again;
   `result/results.txt` has the results, `result/formulas.ods` the spreadsheet.
-- `nix develop`: Python with PyTorch and pytest, and LibreOffice.
+- `nix develop`: repkgs' Python (the one LibreOffice embeds, so `uno` imports) with PyTorch and
+  pytest, and repkgs' LibreOffice: `soffice`, `unopkg` and the SDK's `unoidl-write` on PATH.
 
 The extension carries the core (in its `pythonpath/`) but not PyTorch, which must be importable
 by the Python LibreOffice runs (put it on `PYTHONPATH`).
@@ -64,7 +65,7 @@ On Linux, LibreOffice (with its SDK) and the Python it embeds come from repkgs, 
 flake's `repkgs-lo` input (branch `libreoffice-unbundle`, until it is merged); building the
 extension and the checks takes a Nix with `ca-derivations`, as repkgs' builds are
 content-addressed. PyTorch still comes from nixpkgs (the `dev` input), built for the same Python
-version, until repkgs has it for Linux. The development shell keeps nixpkgs' LibreOffice for now.
+version, until repkgs has it for Linux.
 Calc on Windows waits for repkgs' LibreOffice there.
 
 ## Status
