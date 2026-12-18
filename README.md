@@ -39,7 +39,7 @@ GPU agree. CUDA is used when available (`SPREADSHEET_TORCH_DEVICE=cpu` forces th
 
 ## Building and testing
 
-On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `pytorch`, pinned):
+On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `windows-slop-fixes`, pinned):
 
 - `nix build .#packages.x86_64-windows.env`: `bin\python.exe` with the core, PyTorch with
   CUDA, NumPy, pytest, and the Excel UDFs with xlwings. With it:
@@ -69,7 +69,7 @@ The extension carries the core (in its `pythonpath/`) but not PyTorch, which mus
 by the Python LibreOffice runs (put it on `PYTHONPATH`).
 
 On Linux, LibreOffice (with its SDK) and the Python it embeds come from repkgs, through the
-flake's `repkgs-lo` input (branch `libreoffice-unbundle`, until it is merged); building the
+flake's `repkgs` input, as on Windows; building the
 extension and the checks takes a Nix with `ca-derivations`, as repkgs' builds are
 content-addressed. PyTorch still comes from nixpkgs (the `dev` input), built for the same Python
 version, until repkgs has it for Linux.

@@ -2,14 +2,9 @@
   description = "Spreadsheet functions backed by Python and the GPU, in Excel and LibreOffice Calc";
 
   inputs = {
-    # Branch `pytorch` (pinned by the lock), for PyTorch, until it is merged into
-    # `windows-slop-fixes`.
-    repkgs.url = "github:obsidiansystems/repkgs/pytorch";
-
-    # Branch `libreoffice-unbundle`, for LibreOffice on Linux with its SDK (unoidl-write), until
-    # it is merged. Its builds are content-addressed (ca-derivations).
-    repkgs-lo.url = "github:obsidiansystems/repkgs/libreoffice-unbundle";
-    repkgs-lo.inputs.nixpkgs.follows = "repkgs/nixpkgs";
+    # Branch `windows-slop-fixes` (pinned by the lock): PyTorch for Windows, and LibreOffice
+    # with its SDK (unoidl-write) for Linux. Its builds are content-addressed (ca-derivations).
+    repkgs.url = "github:obsidiansystems/repkgs/windows-slop-fixes";
 
     # nixpkgs, for development and testing on Linux only, until repkgs has PyTorch and
     # LibreOffice for Linux. It is repkgs' own nixpkgs, so the lock has a single one.
@@ -19,7 +14,6 @@
   outputs =
     {
       repkgs,
-      repkgs-lo,
       dev,
       ...
     }:
@@ -41,7 +35,7 @@
       system = "x86_64-linux";
       pkgs = dev.legacyPackages.${system};
       python = pkgs.python3;
-      linux = import repkgs-lo { inherit system; };
+      linux = import repkgs { inherit system; };
       inherit (linux) libreoffice;
 
       core = python.pkgs.callPackage ./core { };
