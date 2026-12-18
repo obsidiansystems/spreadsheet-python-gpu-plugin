@@ -1,4 +1,4 @@
-# spreadsheet-python-gpu-demo
+# spreadsheet-python-gpu-plugin
 
 Spreadsheet functions backed by Python and the GPU, the same formula giving the same answer in
 Excel on Windows and in LibreOffice Calc on Windows and Linux, built with Nix, with packages
