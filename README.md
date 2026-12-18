@@ -83,3 +83,10 @@ Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's)
 (CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end
 written, untested until Excel is activated on the Windows machine (its test is ready); see
 `excel/README.md`.
+
+## License
+
+Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the
+[MIT license](LICENSE-MIT), at your option. Unless you explicitly state otherwise, any
+contribution intentionally submitted for inclusion in this work, as defined in the Apache-2.0
+license, shall be dual licensed as above, without any additional terms or conditions.

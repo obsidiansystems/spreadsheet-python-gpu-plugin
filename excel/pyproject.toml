@@ -6,6 +6,7 @@ build-backend = "flit_core.buildapi"
 name = "spreadsheet-torch-xl"
 version = "0.1.0"
 description = "The spreadsheet_torch functions as xlwings UDFs, for Excel"
+license = { text = "MIT OR Apache-2.0" }
 requires-python = ">=3.10"
 dependencies = ["spreadsheet-torch", "xlwings"]
 
