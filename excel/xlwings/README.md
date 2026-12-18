@@ -2,8 +2,9 @@
 
 `spreadsheet_torch_xl.py` makes the core's functions xlwings UDFs, under the same names as in
 Calc (`TORCH_DEVICE`, `TORCH_COSSIM`, `TORCH_FORECAST`, `TORCH_RSQ`). xlwings needs desktop
-Excel on Windows. Not yet tried: Excel is not activated on the Windows machine yet, and there
-the test stops with `EXCEL NOT USABLE`.
+Excel on Windows. Not yet run end to end: Excel 2024 is activated on the Windows machine
+(the XLL test passes in it), and the machine now has the VBA access trust setting this
+route needs, but the xlwings test itself has not been run there yet.
 
 ## Loading it
 
