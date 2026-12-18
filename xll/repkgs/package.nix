@@ -26,7 +26,7 @@ package {
   source = builtins.path {
     name = "spreadsheet-torch-xll-source";
     path = ../.;
-    filter = path: _type: baseNameOf path != "repkgs";
+    filter = path: _type: !(builtins.elem (baseNameOf path) [ "repkgs" "test_xll.py" "README.md" ]);
   };
   phases = [
     {

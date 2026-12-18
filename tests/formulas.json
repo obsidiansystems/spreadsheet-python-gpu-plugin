@@ -1,5 +1,5 @@
 {
-  "comment": "Shared by the Calc and Excel tests: `data` is written to the sheet from A1 (one list per column), then each case's formula, rendered by the front-end's own syntax from `function` and `args`, must give `expected` (to `rel_tol`); `builtin`, where given, is the spreadsheet's own function computing the same thing, to compare against as well. `expected: null` means the result is only reported.",
+  "comment": "Shared by the Calc, XLL and xlwings tests: `data` is written to the sheet from A1 (one list per column), then each case's formula, rendered by the front-end's own syntax from `function` and `args`, must give `expected` (to `rel_tol`); `builtin`, where given, is the spreadsheet's own function computing the same thing, to compare against as well. `expected: null` means the result is only reported.",
   "rel_tol": 1e-9,
   "data": {
     "A": [1, 2, 3, 4, 5],

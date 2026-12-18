@@ -2,13 +2,13 @@
 
 Usage, on Windows, with the flake's `packages.x86_64-windows.env` (for pywin32) and `xll`:
 
-    python excel\\test_excel_xll.py XLL OUTDIR
+    python xll\\test_xll.py XLL OUTDIR
 
 XLL is `spreadsheet-torch.xll` (in the `xll` package's output). Needs desktop Excel, activated,
 and nothing else: no VBA, no Trust Center setting. Starts its own Excel through COM, loads the
-add-in with `Application.RegisterXLL`, then, like test_excel.py: writes the table's data and
-formulas, recalculates, saves to OUTDIR (where Excel lets it), and checks every result, and Excel's own FORECAST
-and RSQ beside them; and that a Python exception gives #VALUE!, with its message from
+add-in with `Application.RegisterXLL`, then, like xlwings/test_xlwings.py: writes the
+table's data and formulas, recalculates, saves to OUTDIR (where Excel lets it), and checks every
+result, and Excel's own FORECAST and RSQ beside them; and that a Python exception gives #VALUE!, with its message from
 `TORCH_ERROR()` (the add-in's last error).
 
 Exit status: 0 all as expected, 1 a formula gave the wrong result, 2 Excel could not be used

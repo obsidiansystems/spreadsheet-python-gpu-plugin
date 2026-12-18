@@ -12,14 +12,31 @@ for anything to use, and machines are configured elsewhere (with
 ## Layout
 
 - `core/`: the functions themselves, plain Python and PyTorch, independent of any spreadsheet.
-- `excel/`: the Excel front-end (xlwings UDFs), on Windows, and the tests of both Excel
-  front-ends.
-- `xll/`: the native Excel front-end, an XLL add-in (C) that runs Python in Excel's own
-  process: no VBA, no xlwings.
+- `xll/`: Excel front-end, native: an XLL add-in (C) that runs Python in Excel's own process.
+- `xlwings/`: Excel front-end, through xlwings: Python UDFs behind VBA wrappers.
 - `calc/`: the LibreOffice Calc front-end, an extension (`.oxt`) in Python over UNO, on Windows
   and Linux.
 - `tests/`: the same formulas in both spreadsheets, compared: `formulas.json`, a table of
-  formulas and the results expected, which the core's tests and both front-ends' tests read.
+  formulas and the results expected, which the core's tests and every front-end's tests read.
+
+Each front-end has its test beside it (`xll/test_xll.py`, `xlwings/test_xlwings.py`,
+`calc/test_calc.py`), and the two Excel ones a `README.md`.
+
+## Excel: two front-ends
+
+Both give Excel the same functions under the same names; use one, not both.
+
+- **XLL** (`xll/`, recommended): `spreadsheet-torch.xll`, Excel's own add-in format. Excel
+  loads it into its process, and it runs CPython there, calling the core directly. No VBA, no
+  xlwings, no Trust Center setting: add it under *File → Options → Add-ins* and the functions
+  are there.
+- **xlwings** (`xlwings/`): the functions as xlwings UDFs. xlwings writes a VBA wrapper for
+  each into the workbook, and the wrapper calls a separate Python process over COM. Needs the
+  xlwings add-in and *Trust access to the VBA project object model* turned on, and a
+  macro-enabled workbook; each call crosses processes.
+
+LibreOffice Calc has one front-end, `calc/`: its Python runs in soffice's process, through UNO,
+as the XLL's does in Excel.
 
 ## The functions
 
@@ -42,14 +59,14 @@ GPU agree. CUDA is used when available (`SPREADSHEET_TORCH_DEVICE=cpu` forces th
 On Windows, with Nix there (`x86_64-windows`), from repkgs (branch `windows-slop-fixes`, pinned):
 
 - `nix build .#packages.x86_64-windows.env`: `bin\python.exe` with the core, PyTorch with
-  CUDA, NumPy, pytest, and the Excel UDFs with xlwings. With it:
+  CUDA, NumPy, pytest, and the xlwings UDFs (`xlwings/`). With it:
   - `python -m pytest core\tests`: the core's tests, on CUDA when there is a GPU;
   - `python tests\check_core.py`: the table on the CPU and on CUDA, the two agreeing exactly;
-  - `python excel\test_excel.py OUTDIR`: the table in Excel (see `excel/README.md`); exits 2
-    with `EXCEL NOT USABLE: ...` while Excel is not activated.
-- `nix build .#packages.x86_64-windows.xll`: `spreadsheet-torch.xll`, the native add-in, with
-  the `.ini` beside it naming the Python and packages it runs. With the `env` (for pywin32):
-  `python excel\test_excel_xll.py result\spreadsheet-torch.xll OUTDIR`, the table in Excel
+  - `python xlwings\test_xlwings.py OUTDIR`: the table in Excel through xlwings (see
+    `xlwings/README.md`); exits 2 with `EXCEL NOT USABLE: ...` while Excel is not activated.
+- `nix build .#packages.x86_64-windows.xll`: `spreadsheet-torch.xll`, the native add-in (`xll/`),
+  with the `.ini` beside it naming the Python and packages it runs. With the `env` (for
+  pywin32): `python xll\test_xll.py result\spreadsheet-torch.xll OUTDIR`, the table in Excel
   through the XLL; needs nothing of Excel but that it is activated.
 - `nix build .#packages.x86_64-windows.core`: the core alone, built by repkgs' Python builder
   from `core/repkgs/package.nix`.
@@ -78,11 +95,10 @@ Calc on Windows waits for repkgs' LibreOffice there.
 ## Status
 
 The native Excel add-in (`xll/`) working on Windows in Excel 2024, on the A10G: the table
-through it gives the expected results, in Excel's own process (`excel/test_excel_xll.py`).
+through it gives the expected results, in Excel's own process (`xll/test_xll.py`).
 Core working on Windows on an NVIDIA A10G (CUDA, results identical to the CPU's) and on Linux
-(CPU), its pytest suite passing on both; Calc extension working on Linux. Excel front-end
-written, untested until Excel is activated on the Windows machine (its test is ready); see
-`excel/README.md`.
+(CPU), its pytest suite passing on both; Calc extension working on Linux. The xlwings front-end
+(`xlwings/`) written, untested: its test is ready; see `xlwings/README.md`.
 
 ## License
 

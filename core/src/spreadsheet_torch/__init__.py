@@ -2,7 +2,7 @@
 
 Every function takes what a spreadsheet hands an add-in -- scalars, and ranges as
 lists (of rows, possibly nested) of numbers -- and returns a scalar, so the
-front-ends (``calc/``, ``excel/``) are thin wrappers. Computation is in float64,
+front-ends (``calc/``, ``xlwings/``, ``xll/``) are thin wrappers. Computation is in float64,
 on CUDA when available and on the CPU otherwise; results are rounded to 12
 significant digits so the CPU and the GPU agree with each other and with the
 expected values in ``tests/formulas.json``.

@@ -2,7 +2,7 @@
 
 Usage, on Windows, with the flake's `packages.x86_64-windows.env`:
 
-    python excel\\test_excel.py OUTDIR
+    python xlwings\\test_xlwings.py OUTDIR
 
 Needs desktop Excel, activated, with "Trust access to the VBA project object model" on
 (xlwings writes the UDFs' VBA wrappers). Makes a workbook with `xlwings quickstart` in OUTDIR,

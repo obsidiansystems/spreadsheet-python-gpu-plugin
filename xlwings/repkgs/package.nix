@@ -13,7 +13,7 @@ package {
   source = builtins.path {
     name = "spreadsheet-torch-xl-source";
     path = ../.;
-    filter = path: _type: !(builtins.elem (baseNameOf path) [ "repkgs" "test_excel.py" "README.md" ]);
+    filter = path: _type: !(builtins.elem (baseNameOf path) [ "repkgs" "test_xlwings.py" "README.md" ]);
   };
   dependencies = [
     pkgs.python-spreadsheet-torch
