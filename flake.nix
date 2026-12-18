@@ -22,6 +22,7 @@
         packages = {
           python-spreadsheet-torch = ./core/repkgs;
           python-spreadsheet-torch-xl = ./excel/repkgs;
+          spreadsheet-torch-xll = ./xll/repkgs;
         };
       };
 
@@ -37,6 +38,8 @@
     {
       packages.x86_64-windows = {
         core = windows.python-spreadsheet-torch;
+        # spreadsheet-torch.xll: the native Excel add-in, running Python and the core in Excel.
+        xll = windows.spreadsheet-torch-xll;
         # bin/python: the core, PyTorch with CUDA, NumPy (for PyTorch, which warns without it),
         # the Excel UDFs with xlwings, and pytest for the core's tests.
         env = windows.cpython.withPackages {
