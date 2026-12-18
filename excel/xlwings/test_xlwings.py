@@ -2,7 +2,7 @@
 
 Usage, on Windows, with the flake's `packages.x86_64-windows.env`:
 
-    python xlwings\\test_xlwings.py OUTDIR
+    python excel\\xlwings\\test_xlwings.py OUTDIR
 
 Needs desktop Excel, activated, with "Trust access to the VBA project object model" on
 (xlwings writes the UDFs' VBA wrappers). Makes a workbook with `xlwings quickstart` in OUTDIR,
@@ -21,7 +21,7 @@ import sys
 import threading
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 from formulas import TABLE, check  # noqa: E402
 
 # Excel unactivated may sit at a dialog no one sees: give up rather than hang.

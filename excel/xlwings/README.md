@@ -20,9 +20,10 @@ any Python environment with them:
 
 ## Testing it
 
-`python xlwings\test_xlwings.py OUT` makes its own workbook in `OUT` (steps 3 and 4 above, done for
-it), and checks the UDFs against `tests/formulas.json`, the same table the Calc check uses.
-Only step 2 is needed first. Exit status 2, with `EXCEL NOT USABLE: ...`, means Excel could not
-be used: not activated (it then starts but opens no workbook), or VBA access not trusted.
+`python excel\xlwings\test_xlwings.py OUT` makes its own workbook in `OUT` (steps 3 and
+4 above, done for it), and checks the UDFs against `tests/formulas.json`, the same table
+the Calc check uses.  Only step 2 is needed first. Exit status 2, with `EXCEL NOT USABLE:
+...`, means Excel could not be used: not activated (it then starts but opens no workbook),
+or VBA access not trusted.
 
-For Excel without VBA, xlwings or any Trust Center setting, see the native add-in, `xll/`.
+For Excel without VBA, xlwings or any Trust Center setting, see the native add-in, `excel/xll/`.
